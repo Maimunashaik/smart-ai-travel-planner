@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andhra Pradesh Smart Traveller</title>
+
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #FF9800;
+    --secondary: #2196F3;
+    --success: #4CAF50;
+    --danger: #f44336;
+    --dark: #212121;
+    --light: #f5f5f5;
+    --text: #333;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, #FF6B6B 0%, #FF9800 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 2.5em;
+    margin-bottom: 5px;
+}
+
+.tagline {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    background: #f5f5f5;
+    border-bottom: 2px solid #ddd;
+    gap: 5px;
+    padding: 10px;
+}
+
+.nav-btn {
+    padding: 12px 20px;
+    border: none;
+    background: white;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    font-size: 0.95em;
+    transition: all 0.3s;
+    border-radius: 4px 4px 0 0;
+    white-space: nowrap;
+}
+
+.nav-btn:hover {
+    background: #e3f2fd;
+    color: var(--primary);
+}
+
+.nav-btn.active {
+    background: white;
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    font-weight: 600;
+}
+
+/* Main Content */
+.main-content {
+    padding: 30px;
+    min-height: 500px;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Home Tab */
+.home-container h2 {
+    margin-bottom: 30px;
+    color: var(--primary);
+    font-size: 2em;
+}
+
+.mood-selector {
+    background: #f9f9f9;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.mood-selector h3 {
+    margin-bottom: 15px;
+    color: var(--dark);
+}
+
+.mood-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.mood-btn {
+    padding: 12px 20px;
+    border: 2px solid #ddd;
+    background: white;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: all 0.3s;
+    flex: 1;
+    min-width: 120px;
+}
+
+.mood-btn:hover {
+    border-color: var(--primary);
+    background: #fff3e0;
+    transform: translateY(-2px);
+}
+
+.featured-destinations h3 {
+    margin-bottom: 20px;
+    color: var(--dark);
+}
+
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.destination-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.destination-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.destination-card h4 {
+    margin-bottom: 10px;
+}
+
+/* Map */
+.map-container {
+    text-align: center;
+}
+
+.map-container h2 {
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+.india-map {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    cursor: pointer;
+    background: #e3f2fd;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.state-circle {
+    fill: #FF9800;
+    cursor: pointer;
+    transition: all 0.3s;
+    opacity: 0.7;
+}
+
+.state-circle:hover {
+    r: 35;
+    opacity: 1;
+    fill: #FF6B6B;
+}
+
+.state-label {
+    font-size: 12px;
+    text-anchor: middle;
+    pointer-events: none;
+    font-weight: bold;
+}
+
+.map-info {
+    background: #e8f5e9;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+    min-height: 100px;
+}
+
+/* Forms */
+.planner-form,
+.expense-form,
+.memory-form {
+    background: #f9f9f9;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+    font-family: inherit;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.checkbox-group {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.checkbox-group input {
+    width: auto;
+}
+
+.checkbox-group label {
+    display: inline;
+    margin: 0;
+    margin-left: 5px;
+}
+
+.btn-primary {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, var(--primary), #FF6B6B);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Itinerary Result */
+.itinerary-result {
+    background: #fff3e0;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary);
+    min-height: 100px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+/* Chatbot */
+.chatbot-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.chat-box {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    height: 400px;
+    overflow-y: auto;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.chat-message {
+    margin-bottom: 15px;
+    display: flex;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.message-user {
+    justify-content: flex-end;
+}
+
+.message-text {
+    padding: 10px 15px;
+    border-radius: 10px;
+    max-width: 70%;
+    word-wrap: break-word;
+}
+
+.message-user .message-text {
+    background: var(--primary);
+    color: white;
+}
+
+.message-bot .message-text {
+    background: #e0e0e0;
+    color: var(--dark);
+}
+
+.chat-input-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.chat-input-form input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.chat-input-form button {
+    padding: 12px 25px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.quick-questions {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.quick-questions h4 {
+    margin-bottom: 10px;
+}
+
+.quick-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 8px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.3s;
+}
+
+.quick-btn:hover {
+    background: #e3f2fd;
+    border-color: var(--secondary);
+}
+
+/* Budget */
+.budget-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.budget-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.budget-card h3 {
+    margin-bottom: 10px;
+    opacity: 0.9;
+}
+
+.budget-amount {
+    font-size: 1.8em;
+    font-weight: bold;
+}
+
+.expense-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.expense-form input,
+.expense-form select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.expense-form button {
+    grid-column: 1 / -1;
+}
+
+.expenses-list {
+    display: grid;
+    gap: 10px;
+}
+
+.expense-item {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid var(--primary);
+}
+
+.expense-item-info h4 {
+    margin-bottom: 5px;
+}
+
+.expense-item-amount {
+    font-weight: bold;
+    color: var(--danger);
+}
+
+/* Hidden Gems */
+.gems-filters {
+    margin-bottom: 20px;
+}
+
+.gems-filters select {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.gems-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.gem-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.gem-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.gem-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.gem-content {
+    padding: 15px;
+}
+
+.gem-content h4 {
+    margin-bottom: 8px;
+    color: var(--primary);
+}
+
+/* Memory */
+.memory-form {
+    display: grid;
+    gap: 15px;
+}
+
+.memory-form input,
+.memory-form textarea {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+    font-family: inherit;
+}
+
+.memory-form button {
+    grid-column: 1 / -1;
+}
+
+.memories-list {
+    display: grid;
+    gap: 15px;
+}
+
+.memory-card {
+    background: #fff9c4;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary);
+    position: relative;
+}
+
+.memory-card h4 {
+    margin-bottom: 5px;
+    color: var(--dark);
+}
+
+.memory-card p {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.memory-meta {
+    font-size: 0.85em;
+    color: #666;
+    margin-top: 10px;
+}
+
+.delete-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--danger);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.8em;
+}
+
+/* Safety */
+.safety-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.safety-card {
+    background: linear-gradient(135deg, #FF6B6B 0%, #FF9800 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.safety-card h3 {
+    margin-bottom: 15px;
+}
+
+.safety-card p,
+.safety-card li {
+    margin-bottom: 8px;
+    line-height: 1.6;
+}
+
+.safety-card ul {
+    margin-left: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 1.8em;
+    }
+
+    .nav-tabs {
+        gap: 2px;
+    }
+
+    .nav-btn {
+        padding: 10px 12px;
+        font-size: 0.85em;
+        flex: 1;
+        min-width: 80px;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .mood-buttons {
+        flex-direction: column;
+    }
+
+    .mood-btn {
+        min-width: 100%;
+    }
+
+    .india-map {
+        max-width: 100%;
+    }
+
+    .chat-box {
+        height: 300px;
+    }
+
+    .message-text {
+        max-width: 85%;
+    }
+
+    .budget-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .destinations-grid,
+    .gems-grid,
+    .safety-info {
+        grid-template-columns: 1fr;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1> Andhra Pradesh Smart Traveller</h1>
+                <p class="tagline">Explore the Sacred Land of AP</p>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="nav-btn active" data-tab="home">Home</button>
+            <button class="nav-btn" data-tab="map">Map</button>
+            <button class="nav-btn" data-tab="planner">Trip Planner</button>
+            <button class="nav-btn" data-tab="chatbot">AI Guide</button>
+            <button class="nav-btn" data-tab="budget">Budget</button>
+            <button class="nav-btn" data-tab="gems">Hidden Gems</button>
+            <button class="nav-btn" data-tab="memory">Memory</button>
+            <button class="nav-btn" data-tab="safety">Safety</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Tab -->
+            <section id="home" class="tab-content active">
+                <div class="home-container">
+                    <h2>Welcome to Andhra Pradesh!</h2>
+                    <div class="mood-selector">
+                        <h3>What's Your Travel Mood?</h3>
+                        <div class="mood-buttons">
+                            <button class="mood-btn" data-mood="spiritual">🕉️ Spiritual</button>
+                            <button class="mood-btn" data-mood="adventure">⛰️ Adventure</button>
+                            <button class="mood-btn" data-mood="leisure">🏖️ Leisure</button>
+                            <button class="mood-btn" data-mood="heritage">🏛️ Heritage</button>
+                        </div>
+                    </div>
+                    <div class="featured-destinations">
+                        <h3>Featured AP Destinations</h3>
+                        <div class="destinations-grid" id="featuredDest"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Map Tab -->
+            <section id="map" class="tab-content">
+                <div class="map-container">
+                    <h2>Andhra Pradesh Districts Map</h2>
+                    <svg id="indiaSvg" viewBox="0 0 900 1000" class="india-map">
+                        <!-- North Coastal -->
+                        <circle cx="750" cy="250" r="28" class="state-circle" data-state="Srikakulam" data-temp="Warm" data-crowd="Low"></circle>
+                        <text x="750" y="255" class="state-label">Srikakulam</text>
+
+                        <circle cx="700" cy="300" r="27" class="state-circle" data-state="Vizianagaram" data-temp="Warm" data-crowd="Low"></circle>
+                        <text x="700" y="305" class="state-label">Vizianagaram</text>
+
+                        <!-- Visakhapatnam -->
+                        <circle cx="750" cy="350" r="30" class="state-circle" data-state="Visakhapatnam" data-temp="Warm" data-crowd="High"></circle>
+                        <text x="750" y="355" class="state-label">Vizag</text>
+
+                        <!-- North Interior -->
+                        <circle cx="600" cy="300" r="26" class="state-circle" data-state="East Godavari" data-temp="Warm" data-crowd="Medium"></circle>
+                        <text x="600" y="305" class="state-label">E. Godavari</text>
+
+                        <circle cx="500" cy="350" r="26" class="state-circle" data-state="West Godavari" data-temp="Warm" data-crowd="Medium"></circle>
+                        <text x="500" y="355" class="state-label">W. Godavari</text>
+
+                        <!-- Central -->
+                        <circle cx="450" cy="450" r="27" class="state-circle" data-state="Krishna" data-temp="Hot" data-crowd="Medium"></circle>
+                        <text x="450" y="455" class="state-label">Krishna</text>
+
+                        <circle cx="500" cy="500" r="26" class="state-circle" data-state="Guntur" data-temp="Hot" data-crowd="Medium"></circle>
+                        <text x="500" y="505" class="state-label">Guntur</text>
+
+                        <!-- Rayalaseema -->
+                        <circle cx="350" cy="550" r="26" class="state-circle" data-state="Prakasam" data-temp="Hot" data-crowd="Low"></circle>
+                        <text x="350" y="555" class="state-label">Prakasam</text>
+
+                        <circle cx="300" cy="650" r="25" class="state-circle" data-state="Nellore" data-temp="Warm" data-crowd="Medium"></circle>
+                        <text x="300" y="655" class="state-label">Nellore</text>
+
+                        <circle cx="350" cy="750" r="27" class="state-circle" data-state="Chittoor" data-temp="Hot" data-crowd="High"></circle>
+                        <text x="350" y="755" class="state-label">Chittoor</text>
+
+                        <!-- Tirupati Area -->
+                        <circle cx="400" cy="800" r="28" class="state-circle" data-state="Tirupati (Kadapa)" data-temp="Hot" data-crowd="High"></circle>
+                        <text x="400" y="805" class="state-label">Tirupati</text>
+
+                        <circle cx="350" cy="850" r="26" class="state-circle" data-state="Kadapa" data-temp="Hot" data-crowd="Medium"></circle>
+                        <text x="350" y="855" class="state-label">Kadapa</text>
+
+                        <!-- Southern Interior -->
+                        <circle cx="200" cy="700" r="26" class="state-circle" data-state="Anantapur" data-temp="Hot" data-crowd="Low"></circle>
+                        <text x="200" y="705" class="state-label">Anantapur</text>
+
+                        <circle cx="150" cy="600" r="27" class="state-circle" data-state="Kurnool" data-temp="Hot" data-crowd="Low"></circle>
+                        <text x="150" y="605" class="state-label">Kurnool</text>
+                    </svg>
+                    <div class="map-info" id="mapInfo">
+                        <p>Click on a district to see details</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trip Planner Tab -->
+            <section id="planner" class="tab-content">
+                <div class="planner-container">
+                    <h2>AI Trip Planner</h2>
+                    <form id="plannerForm" class="planner-form">
+                        <div class="form-group">
+                            <label>Select Place/District</label>
+                            <select id="selectPlace">
+                                <option value="">-- Choose a place --</option>
+                                <option value="Visakhapatnam">Visakhapatnam (Beach City)</option>
+                                <option value="Tirupati">Tirupati (Temple City)</option>
+                                <option value="Araku Valley">Araku Valley (Hill Station)</option>
+                                <option value="Vijayawada">Vijayawada (City)</option>
+                                <option value="Vizianagaram">Vizianagaram (District)</option>
+                                <option value="East Godavari">East Godavari (Delta)</option>
+                                <option value="West Godavari">West Godavari (Delta)</option>
+                                <option value="Krishna">Krishna (District)</option>
+                                <option value="Guntur">Guntur (City)</option>
+                                <option value="Prakasam">Prakasam (Coastal)</option>
+                                <option value="Nellore">Nellore (Coast)</option>
+                                <option value="Chittoor">Chittoor (District)</option>
+                                <option value="Kadapa">Kadapa (Interior)</option>
+                                <option value="Kurnool">Kurnool (Rayalaseema)</option>
+                                <option value="Anantapur">Anantapur (Rayalaseema)</option>
+                                <option value="Srikakulam">Srikakulam (North)</option>
+                                <option value="Horsley Hills">Horsley Hills (Resort)</option>
+                                <option value="Maredumilli">Maredumilli (Trek)</option>
+                                <option value="Talakona">Talakona Waterfall</option>
+                                <option value="Belum Caves">Belum Caves (Historic)</option>
+                                <option value="Lepakshi">Lepakshi (Temple)</option>
+                                <option value="Kondapalli">Kondapalli (Fort)</option>
+                                <option value="Penukonda">Penukonda (Fort)</option>
+                                <option value="Amaravathi">Amaravathi (Stupa)</option>
+                                <option value="Hampi">Hampi (UNESCO - nearby)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Budget (₹)</label>
+                            <input type="number" id="budget" placeholder="50000" min="1000">
+                        </div>
+                        <div class="form-group">
+                            <label>Duration (Days)</label>
+                            <input type="number" id="duration" placeholder="7" min="1" max="365">
+                        </div>
+                        <div class="form-group">
+                            <label>Season</label>
+                            <select id="season">
+                                <option>Summer (Mar-May)</option>
+                                <option>Monsoon (Jun-Sep)</option>
+                                <option>Winter (Oct-Feb)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Region</label>
+                            <select id="region">
+                                <option value="North Coastal">North Coastal (Vizag, Vizianagaram)</option>
+                                <option value="Central">Central (Vijayawada, Krishna)</option>
+                                <option value="South">South (Tirupati, Chittoor, Nellore)</option>
+                                <option value="Interior">Interior (Araku Valley, Horsley Hills)</option>
+                                <option value="Rayalaseema">Rayalaseema (Kurnool, Anantapur, Kadapa)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Interests</label>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="culture" value="culture"><label for="culture">Culture</label>
+                                <input type="checkbox" id="adventure" value="adventure"><label for="adventure">Adventure</label>
+                                <input type="checkbox" id="relaxation" value="relaxation"><label for="relaxation">Relaxation</label>
+                                <input type="checkbox" id="wildlife" value="wildlife"><label for="wildlife">Wildlife</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">Generate AI Itinerary</button>
+                    </form>
+                    <div id="itineraryResult" class="itinerary-result"></div>
+                </div>
+            </section>
+
+            <!-- Chatbot Tab -->
+            <section id="chatbot" class="tab-content">
+                <div class="chatbot-container">
+                    <h2>🤖 AI Local Guide</h2>
+                    <div class="chat-box" id="chatBox"></div>
+                    <form id="chatForm" class="chat-input-form">
+                        <input type="text" id="chatInput" placeholder="Ask about culture, safety, language...">
+                        <button type="submit" class="btn-primary">Send</button>
+                    </form>
+                    <div class="quick-questions">
+                        <h4>Quick Questions:</h4>
+                        <button class="quick-btn" data-question="What are cultural etiquettes in Andhra Pradesh?">Cultural Etiquettes</button>
+                        <button class="quick-btn" data-question="Is Andhra Pradesh safe for solo travelers?">Safety Tips</button>
+                        <button class="quick-btn" data-question="What languages are spoken in AP?">Languages</button>
+                        <button class="quick-btn" data-question="What are must-try foods in Andhra Pradesh?">Local Food</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Budget Tab -->
+            <section id="budget" class="tab-content">
+                <div class="budget-container">
+                    <h2>💰 Smart Budget Tracker</h2>
+                    <div class="budget-summary">
+                        <div class="budget-card">
+                            <h3>Total Budget</h3>
+                            <p id="totalBudget" class="budget-amount">₹0</p>
+                        </div>
+                        <div class="budget-card">
+                            <h3>Spent</h3>
+                            <p id="totalSpent" class="budget-amount">₹0</p>
+                        </div>
+                        <div class="budget-card">
+                            <h3>Remaining</h3>
+                            <p id="totalRemaining" class="budget-amount">₹0</p>
+                        </div>
+                    </div>
+                    <form id="expenseForm" class="expense-form">
+                        <input type="text" id="expenseName" placeholder="Expense name" required>
+                        <input type="number" id="expenseAmount" placeholder="Amount (₹)" required min="1">
+                        <select id="expenseCategory">
+                            <option>Food</option>
+                            <option>Transport</option>
+                            <option>Hotel</option>
+                            <option>Activities</option>
+                            <option>Shopping</option>
+                            <option>Other</option>
+                        </select>
+                        <button type="submit" class="btn-primary">Add Expense</button>
+                    </form>
+                    <div class="expenses-list" id="expensesList"></div>
+                </div>
+            </section>
+
+            <!-- Hidden Gems Tab -->
+            <section id="gems" class="tab-content">
+                <div class="gems-container">
+                    <h2>💎 Hidden Gems Discovery</h2>
+                    <div class="gems-filters">
+                        <select id="gemsFilter">
+                            <option value="all">All Categories</option>
+                            <option value="nature">Nature</option>
+                            <option value="village">Villages</option>
+                            <option value="history">History</option>
+                            <option value="trek">Trekking</option>
+                        </select>
+                    </div>
+                    <div class="gems-grid" id="gemsGrid"></div>
+                </div>
+            </section>
+
+            <!-- Memory Capsule Tab -->
+            <section id="memory" class="tab-content">
+                <div class="memory-container">
+                    <h2>📸 Travel Memory Capsule</h2>
+                    <form id="memoryForm" class="memory-form">
+                        <input type="text" id="memoryTitle" placeholder="Memory title" required>
+                        <textarea id="memoryNote" placeholder="Your travel story..."></textarea>
+                        <input type="text" id="memoryLocation" placeholder="Location">
+                        <input type="date" id="memoryDate">
+                        <button type="submit" class="btn-primary">Save Memory</button>
+                    </form>
+                    <div class="memories-list" id="memoriesList"></div>
+                </div>
+            </section>
+
+            <!-- Safety Tab -->
+            <section id="safety" class="tab-content">
+                <div class="safety-container">
+                    <h2>🛡️ Safety & Offline Guide</h2>
+                    <div class="safety-info">
+                        <div class="safety-card">
+                            <h3>🚨 Emergency Numbers (AP)</h3>
+                            <p><strong>Police:</strong> 100</p>
+                            <p><strong>Ambulance:</strong> 102</p>
+                            <p><strong>Fire:</strong> 101</p>
+                            <p><strong>Tourist Police :</strong> 0891-2728537</p>
+                        </div>
+                        <div class="safety-card">
+                            <h3>👩‍⚕️ Health Tips for AP</h3>
+                            <ul>
+                                <li>Drink bottled water only</li>
+                                <li>Monsoon: Beware of vector-borne diseases</li>
+                                <li>Use sunscreen in coastal areas</li>
+                                <li>Avoid raw vegetables in street food</li>
+                                <li>Carry anti-diarrheal medicines</li>
+                                <li>Stay hydrated in summer</li>
+                            </ul>
+                        </div>
+                        <div class="safety-card">
+                            <h3>🤝 AP Cultural Respect</h3>
+                            <ul>
+                                <li>Remove shoes at temples (mandatory)</li>
+                                <li>No leather items in temple premises</li>
+                                <li>Respect Telugu language & culture</li>
+                                <li>Ask before photographing deities</li>
+                                <li>Women: Cover shoulders & knees</li>
+                                <li>Bow head as respect in temples</li>
+                            </ul>
+                        </div>
+                        <div class="safety-card">
+                            <h3>🛣️ Travel Smart in AP</h3>
+                            <ul>
+                                <li>RTC buses are safe & cheap</li>
+                                <li>Book train tickets in advance</li>
+                                <li>Use registered taxis only</li>
+                                <li>Avoid night travel in rural areas</li>
+                                <li>Keep copies of documents</li>
+                                <li>Share itinerary with family</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+
+<script>
+// Data - Andhra Pradesh Focus
+const destinations = {
+    spiritual: [
+        { name: 'Tirupati', emoji: '🕉️', desc: 'Sri Venkateswara Temple' },
+        { name: 'Srisailam', emoji: '🧘', desc: 'Sacred Mallikarjuna Temple' },
+        { name: 'Lepakshi', emoji: '⛩️', desc: 'Ancient Veerabhadra Temple' },
+        { name: 'Kanaka Durga Temple', emoji: '⛩️', desc: 'Vijayawada Temple' }
+    ],
+    adventure: [
+        { name: 'Araku Valley', emoji: '⛰️', desc: 'Hill station & trekking' },
+        { name: 'Horsley Hills', emoji: '🏔️', desc: 'Adventure trails' },
+        { name: 'Indrakila Forest', emoji: '🏔️', desc: 'Wildlife & hiking' },
+        { name: 'Nallamala Forests', emoji: '🏖️', desc: 'Trekking paradise' }
+    ],
+    leisure: [
+        { name: 'Visakhapatnam Beach', emoji: '🏖️', desc: 'Coastal beauty' },
+        { name: 'Vizag Submarine Museum', emoji: '🚤', desc: 'Unique experience' },
+        { name: 'Yarada Beach', emoji: '🏖️', desc: 'Serene relaxation' },
+        { name: 'Rishikonda Beach', emoji: '🏝️', desc: 'Water sports hub' }
+    ],
+    heritage: [
+        { name: 'Hampi', emoji: '🏛️', desc: 'UNESCO ruins (near AP)' },
+        { name: 'Amaravathi Stupa', emoji: '🏛️', desc: 'Buddhist monument' },
+        { name: 'Kondapalli Fort', emoji: '⛩️', desc: 'Historic fort' },
+        { name: 'Penukonda Fort', emoji: '🏛️', desc: 'Medieval fortress' }
+    ]
+};
+
+const hiddenGems = [
+    { name: 'Chintapalli', type: 'nature', desc: 'Hill station with waterfalls' },
+    { name: 'Dumbriguda', type: 'village', desc: 'Tribal village experience' },
+    { name: 'Ananthagiri Hills', type: 'nature', desc: 'Coffee plantations & views' },
+    { name: 'Simhachalam', type: 'history', desc: 'Ancient temple fortress' },
+    { name: 'Maredumilli', type: 'trek', desc: 'Evergreen forest trekking' },
+    { name: 'Talakona Waterfall', type: 'nature', desc: 'Tallest waterfall in AP' },
+    { name: 'Cumbum Lake', type: 'nature', desc: 'Scenic lake spot' },
+    { name: 'Belum Caves', type: 'history', desc: 'Ancient limestone caves' },
+    { name: 'Papi Hills', type: 'trek', desc: 'Scenic river gorge trekking' },
+    { name: 'Guntakal Junction', type: 'history', desc: 'Heritage railway station' }
+];
+
+const aiResponses = {
+    cultural: [
+        'Andhra Pradesh culture is deeply rooted in temple traditions. Always ask permission before photographing people or religious sites. Remove shoes in temples and respect prayer times. Telugu is the primary language.',
+        'Key cultural etiquettes in AP: Avoid leather near temples, use right hand for eating and greeting, and dress modestly especially at Tirupati and other religious places.'
+    ],
+    safety: [
+        'Andhra Pradesh is generally safe for solo travelers. Visakhapatnam and Tirupati are well-connected. Stay in well-lit areas, avoid deserted places at night. Keep emergency numbers handy.',
+        'Safety tips in AP: Register with local authorities, share your itinerary with family, use RTC buses or registered taxis, and keep valuables secure. Always travel in pairs in remote areas.'
+    ],
+    language: [
+        'Telugu is spoken widely in Andhra Pradesh. English is understood in major cities like Visakhapatnam, Hyderabad, and Vijayawada. Learning basic Telugu phrases helps immensely.',
+        'Basic Telugu phrases: "Namaskaram" (hello), "Dhanyavadalu" (thank you), "Avunu" (yes), "Ledu" (no). Most locals appreciate efforts to speak Telugu in smaller towns.'
+    ],
+    food: [
+        'Andhra cuisine is spicy and delicious! Must-try: Biryani, Gongura curry, Mirchi ka Salan, Paya soup, Puran Poli. Always eat at busy local restaurants for authentic food.',
+        'Regional specialties: Coastal AP: seafood curries, fish fry. Rayalaseema: dry curries, jowar bread. North Coastal: puri, sambar. Try dosas and idlis for breakfast everywhere.'
+    ]
+};
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+    initTabs();
+    initMoodSelector();
+    initMap();
+    initPlanner();
+    initChatbot();
+    initBudget();
+    initHiddenGems();
+    initMemory();
+    loadAllData();
+});
+
+// Tab Navigation
+function initTabs() {
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    navBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.dataset.tab;
+            navBtns.forEach(b => b.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        });
+    });
+}
+
+// Mood Selector
+function initMoodSelector() {
+    const moodBtns = document.querySelectorAll('.mood-btn');
+    const featuredDest = document.getElementById('featuredDest');
+
+    moodBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const mood = btn.dataset.mood;
+            const dest = destinations[mood];
+            featuredDest.innerHTML = dest.map(d => 
+                `<div class="destination-card">
+                    <h4>${d.emoji} ${d.name}</h4>
+                    <p>${d.desc}</p>
+                </div>`
+            ).join('');
+        });
+    });
+
+    // Default display
+    const defaultDest = destinations.spiritual;
+    featuredDest.innerHTML = defaultDest.map(d => 
+        `<div class="destination-card">
+            <h4>${d.emoji} ${d.name}</h4>
+            <p>${d.desc}</p>
+        </div>`
+    ).join('');
+}
+
+// Interactive Map
+function initMap() {
+    const stateCircles = document.querySelectorAll('.state-circle');
+    const mapInfo = document.getElementById('mapInfo');
+
+    stateCircles.forEach(circle => {
+        circle.addEventListener('click', () => {
+            const state = circle.dataset.state;
+            const temp = circle.dataset.temp;
+            const crowd = circle.dataset.crowd;
+            mapInfo.innerHTML = `
+                <h3>${state}</h3>
+                <p><strong>Temperature:</strong> ${temp}</p>
+                <p><strong>Crowd Level:</strong> ${crowd}</p>
+                <p style="margin-top: 10px; font-size: 0.9em;">Click another state for more info</p>
+            `;
+        });
+
+        circle.addEventListener('mouseenter', () => {
+            const state = circle.dataset.state;
+            mapInfo.innerHTML = `<h3>${state}</h3><p>Click for details</p>`;
+        });
+    });
+}
+
+// Trip Planner
+function initPlanner() {
+    const form = document.getElementById('plannerForm');
+    const result = document.getElementById('itineraryResult');
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const budget = parseInt(document.getElementById('budget').value) || 50000;
+        const duration = parseInt(document.getElementById('duration').value) || 7;
+        const season = document.getElementById('season').value;
+        const region = document.getElementById('region').value;
+        const interests = Array.from(document.querySelectorAll('.checkbox-group input:checked'))
+            .map(cb => cb.value);
+
+        const perDayBudget = Math.floor(budget / duration);
+        
+        const itinerary = generateItinerary(budget, duration, season, region, interests, perDayBudget);
+        result.innerHTML = itinerary;
+
+        // Save to localStorage
+        localStorage.setItem('lastPlan', JSON.stringify({
+            budget, duration, season, region, interests, itinerary
+        }));
+    });
+}
+
+function generateItinerary(budget, duration, season, region, interests, perDay) {
+    const destinations = {
+        North: ['Visakhapatnam', 'Vijayawada', 'Vizianagaram', 'Srikakulam'],
+        South: ['Tirupati', 'Chittoor', 'Kadapa', 'Nellore'],
+        East: ['Visakhapatnam', 'Vizianagaram', 'Srikakulam'],
+        West: ['Kadapa', 'Kurnool', 'Anantapur'],
+        Northeast: ['Araku Valley', 'Horsley Hills', 'Nallamala']
+    };
+
+    const regionDest = destinations[region] || ['Visakhapatnam', 'Tirupati', 'Araku Valley'];
+    const selectedDest = regionDest[Math.floor(Math.random() * regionDest.length)];
+
+    return `🗺️ ANDHRA PRADESH TOUR ITINERARY
+
+📍 Destination: ${selectedDest}
+💰 Total Budget: ₹${budget.toLocaleString()}
+📅 Duration: ${duration} days
+🌡️ Season: ${season}
+👥 Interests: ${interests.length > 0 ? interests.join(', ') : 'General'}
+
+DAILY BREAKDOWN:
+• Per Day Budget: ₹${perDay.toLocaleString()}
+• Accommodation: ₹${Math.floor(perDay * 0.4)} (3-4 star hotels)
+• Food: ₹${Math.floor(perDay * 0.3)} (local & restaurants)
+• Temple/Attraction Entry: ₹${Math.floor(perDay * 0.2)}
+• Transport: ₹${Math.floor(perDay * 0.1)} (RTC buses, local taxis)
+
+ANDHRA PRADESH HIGHLIGHTS:
+Day 1-2: Arrival & local exploration
+Day 3-5: Major temples/attractions
+Day 6: Hidden gems & scenic spots
+Day ${duration}: Final day & departure
+
+✅ AP-SPECIFIC TIPS:
+• Visit Tirupati Temple early morning (less crowd)
+• Visakhapatnam: Beach walks at sunrise
+• Try Andhra biryani & gongura curry
+• Learn Telugu greetings (locals appreciate it)
+• RTC buses are cheap & reliable
+• Temple timings vary - check in advance
+• Monsoon (June-Sept): Best for Araku Valley
+• Summer: Best for Tirupati visiting
+• Winter: Perfect for beach exploration
+
+Have a wonderful Andhra Pradesh journey! 🇦🇵🎒`;
+}
+
+// Chatbot
+function initChatbot() {
+    const form = document.getElementById('chatForm');
+    const input = document.getElementById('chatInput');
+    const chatBox = document.getElementById('chatBox');
+    const quickBtns = document.querySelectorAll('.quick-btn');
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const message = input.value.trim();
+        if (!message) return;
+
+        // Add user message
+        addChatMessage(message, 'user');
+        input.value = '';
+
+        // Get AI response
+        const response = generateAIResponse(message);
+        setTimeout(() => addChatMessage(response, 'bot'), 500);
+
+        // Save to localStorage
+        saveChat(message, response);
+    });
+
+    quickBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const question = btn.dataset.question;
+            input.value = question;
+            form.dispatchEvent(new Event('submit'));
+        });
+    });
+}
+
+function addChatMessage(text, sender) {
+    const chatBox = document.getElementById('chatBox');
+    const div = document.createElement('div');
+    div.className = `chat-message message-${sender}`;
+    div.innerHTML = `<div class="message-text">${text}</div>`;
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function generateAIResponse(userMessage) {
+    const msg = userMessage.toLowerCase();
+
+    if (msg.includes('culture') || msg.includes('etiquette')) {
+        return aiResponses.cultural[Math.floor(Math.random() * aiResponses.cultural.length)];
+    } else if (msg.includes('safe') || msg.includes('safety')) {
+        return aiResponses.safety[Math.floor(Math.random() * aiResponses.safety.length)];
+    } else if (msg.includes('language')) {
+        return aiResponses.language[Math.floor(Math.random() * aiResponses.language.length)];
+    } else if (msg.includes('food') || msg.includes('eat') || msg.includes('restaurant')) {
+        return aiResponses.food[Math.floor(Math.random() * aiResponses.food.length)];
+    } else {
+        return 'That\'s a great question! India is diverse and fascinating. I recommend visiting tourist information centers or local guides for specific details. Always respect local customs and stay safe! 🇮🇳';
+    }
+}
+
+function saveChat(user, bot) {
+    const chats = JSON.parse(localStorage.getItem('chats') || '[]');
+    chats.push({ user, bot, timestamp: new Date().toISOString() });
+    localStorage.setItem('chats', JSON.stringify(chats.slice(-50))); // Keep last 50
+}
+
+// Budget Tracker
+function initBudget() {
+    const form = document.getElementById('expenseForm');
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const expense = {
+            name: document.getElementById('expenseName').value,
+            amount: parseInt(document.getElementById('expenseAmount').value),
+            category: document.getElementById('expenseCategory').value,
+            date: new Date().toISOString()
+        };
+
+        const expenses = JSON.parse(localStorage.getItem('expenses') || '[]');
+        expenses.push(expense);
+        localStorage.setItem('expenses', JSON.stringify(expenses));
+
+        form.reset();
+        renderExpenses();
+        updateBudgetSummary();
+    });
+
+    renderExpenses();
+    updateBudgetSummary();
+}
+
+function renderExpenses() {
+    const expenses = JSON.parse(localStorage.getItem('expenses') || '[]');
+    const list = document.getElementById('expensesList');
+
+    if (expenses.length === 0) {
+        list.innerHTML = '<p style="text-align: center; color: #999;">No expenses tracked yet</p>';
+        return;
+    }
+
+    list.innerHTML = expenses.map((exp, idx) => `
+        <div class="expense-item">
+            <div class="expense-item-info">
+                <h4>${exp.name}</h4>
+                <p style="font-size: 0.9em; color: #666;">${exp.category}</p>
+            </div>
+            <div>
+                <div class="expense-item-amount">₹${exp.amount}</div>
+                <button class="delete-btn" onclick="deleteExpense(${idx})">Delete</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function deleteExpense(idx) {
+    const expenses = JSON.parse(localStorage.getItem('expenses') || '[]');
+    expenses.splice(idx, 1);
+    localStorage.setItem('expenses', JSON.stringify(expenses));
+    renderExpenses();
+    updateBudgetSummary();
+}
+
+function updateBudgetSummary() {
+    const plan = JSON.parse(localStorage.getItem('lastPlan') || '{}');
+    const expenses = JSON.parse(localStorage.getItem('expenses') || '[]');
+    const totalBudget = plan.budget || 0;
+    const spent = expenses.reduce((sum, e) => sum + e.amount, 0);
+    const remaining = totalBudget - spent;
+
+    document.getElementById('totalBudget').textContent = `₹${totalBudget.toLocaleString()}`;
+    document.getElementById('totalSpent').textContent = `₹${spent.toLocaleString()}`;
+    document.getElementById('totalRemaining').textContent = `₹${remaining.toLocaleString()}`;
+}
+
+// Hidden Gems
+function initHiddenGems() {
+    const filter = document.getElementById('gemsFilter');
+    filter.addEventListener('change', () => {
+        renderGems(filter.value);
+    });
+
+    renderGems('all');
+}
+
+function renderGems(filterType) {
+    const gemsGrid = document.getElementById('gemsGrid');
+    const filtered = filterType === 'all' ? hiddenGems : hiddenGems.filter(g => g.type === filterType);
+
+    gemsGrid.innerHTML = filtered.map(gem => `
+        <div class="gem-card">
+            <div class="gem-header">
+                <h3>${gem.name}</h3>
+            </div>
+            <div class="gem-content">
+                <p>${gem.desc}</p>
+                <p style="font-size: 0.9em; color: #666; margin-top: 10px;">Type: ${gem.type}</p>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Memory Capsule
+function initMemory() {
+    const form = document.getElementById('memoryForm');
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const memory = {
+            title: document.getElementById('memoryTitle').value,
+            note: document.getElementById('memoryNote').value,
+            location: document.getElementById('memoryLocation').value,
+            date: document.getElementById('memoryDate').value || new Date().toISOString().split('T')[0],
+            id: Date.now()
+        };
+
+        const memories = JSON.parse(localStorage.getItem('memories') || '[]');
+        memories.push(memory);
+        localStorage.setItem('memories', JSON.stringify(memories));
+
+        form.reset();
+        renderMemories();
+    });
+
+    renderMemories();
+}
+
+function renderMemories() {
+    const memories = JSON.parse(localStorage.getItem('memories') || '[]');
+    const list = document.getElementById('memoriesList');
+
+    if (memories.length === 0) {
+        list.innerHTML = '<p style="text-align: center; color: #999;">No memories saved yet. Start creating!</p>';
+        return;
+    }
+
+    list.innerHTML = memories.reverse().map(mem => `
+        <div class="memory-card">
+            <button class="delete-btn" onclick="deleteMemory(${mem.id})">Delete</button>
+            <h4>${mem.title}</h4>
+            <p>${mem.note}</p>
+            <div class="memory-meta">
+                <p>📍 ${mem.location || 'Location not specified'}</p>
+                <p>📅 ${mem.date}</p>
+            </div>
+        </div>
+    `).join('');
+}
+
+function deleteMemory(id) {
+    const memories = JSON.parse(localStorage.getItem('memories') || '[]');
+    const filtered = memories.filter(m => m.id !== id);
+    localStorage.setItem('memories', JSON.stringify(filtered));
+    renderMemories();
+}
+
+// Load all data on startup
+function loadAllData() {
+    const plan = localStorage.getItem('lastPlan');
+    if (plan) {
+        try {
+            const data = JSON.parse(plan);
+            document.getElementById('budget').value = data.budget;
+            document.getElementById('duration').value = data.duration;
+        } catch (e) {
+            // Ignore parse errors
+        }
+    }
+    renderExpenses();
+    updateBudgetSummary();
+    renderMemories();
+}
+
+</script>
+</body>
+</html>
+
+
+
+
+  
+
+
